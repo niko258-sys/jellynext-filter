@@ -1,0 +1,13 @@
+services:
+  jellynext-filter:
+    build: .
+    container_name: jellynext-filter
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    env_file: .env
+    volumes:
+      # Left side: JellyNext's trending folder inside your Jellyfin config directory
+      - /path/to/jellyfin/config/plugins/Jellyfin.Plugin.JellyNext/jellynext-virtual/global/movies_trending:/trending
